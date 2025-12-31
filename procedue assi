@@ -1,0 +1,22 @@
+CREATE PROCEDURE UpdateShoppingData
+(
+    ProductID INT,
+    ProductName VARCHAR(50),
+    ProductPrice DECIMAL(10,2),
+    Quantity INT
+)
+AS
+BEGIN
+    -- Update record
+    UPDATE Shopping
+    SET 
+        ProductName = @ProductName,
+        ProductPrice = @ProductPrice,
+        Quantity = @Quantity
+    WHERE ProductID = @ProductID;
+
+    -- Display only updated record
+    SELECT *
+    FROM Shopping
+    WHERE ProductID = @ProductID;
+END;
